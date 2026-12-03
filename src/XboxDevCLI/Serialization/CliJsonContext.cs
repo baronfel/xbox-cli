@@ -102,6 +102,7 @@ namespace XboxDevCLI;
 [JsonSerializable(typeof(XboxLivePublishApiRequest))]
 [JsonSerializable(typeof(XboxLivePublishResponse))]
 [JsonSerializable(typeof(XboxLivePublishStatusRequest))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class CliJsonContext : JsonSerializerContext;
 
 // PlayFab reuses type names, such as EntityKey, across API groups, and one context can hold only one
@@ -121,10 +122,12 @@ internal sealed partial class CliJsonContext : JsonSerializerContext;
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Admin.UpdateUserDataRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Admin.UpdateUserInternalDataRequest))]
 [JsonSerializable(typeof(List<XboxDevCLI.PlayFab.Generated.Admin.PermissionStatement>))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabAdminJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.CloudScript.RegisterHttpFunctionRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.CloudScript.UnregisterFunctionRequest))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabCloudScriptJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Data.AbortFileUploadsRequest))]
@@ -135,6 +138,7 @@ internal sealed partial class PlayFabCloudScriptJsonContext : JsonSerializerCont
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Data.GetFilesRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Data.InitiateFileUploadsRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Data.InitiateFileUploadsResponse))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabDataJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Economy.AddInventoryItemsRequest))]
@@ -145,18 +149,21 @@ internal sealed partial class PlayFabDataJsonContext : JsonSerializerContext;
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Economy.GetTransactionHistoryRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Economy.InventoryItemReference))]
 [JsonSerializable(typeof(List<XboxDevCLI.PlayFab.Generated.Economy.InventoryOperation>))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabEconomyJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Experimentation.GetExclusionGroupsRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Experimentation.GetExperimentsRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Experimentation.GetLatestScorecardRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Experimentation.GetTreatmentAssignmentRequest))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabExperimentationJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Studio.DeleteServicePrincipalAccessRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Studio.GetServicePrincipalAccessRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Studio.ListServicePrincipalsRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Studio.SetServicePrincipalAccessRequest))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabStudioJsonContext : JsonSerializerContext;
 
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Groups.AcceptGroupApplicationRequest))]
@@ -184,4 +191,5 @@ internal sealed partial class PlayFabStudioJsonContext : JsonSerializerContext;
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Groups.UnblockEntityRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Groups.UpdateGroupRequest))]
 [JsonSerializable(typeof(XboxDevCLI.PlayFab.Generated.Groups.UpdateGroupRoleRequest))]
+[JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata)]
 internal sealed partial class PlayFabGroupsJsonContext : JsonSerializerContext;

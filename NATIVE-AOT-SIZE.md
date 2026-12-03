@@ -39,6 +39,9 @@ The binary is **22.2 MiB**.
 | OpenTelemetry | 352 KiB |
 
 About 500 KiB of the CLI's own code is the source-generated JSON serialization contexts.
+These figures predate setting `GenerationMode = JsonSourceGenerationMode.Metadata` on the
+contexts. That setting stops generating serialization code the CLI doesn't use, and
+reduces the binary by 178 KiB, to 22.0 MiB.
 
 ## Largest retainers
 
