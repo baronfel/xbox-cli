@@ -1,6 +1,6 @@
 # Agent instructions for the XBOX CLI
 
-This repository holds the source of the XBOX CLI (`xbox`), a .NET 10 command-line tool for building,
+This repository holds the source of the XBOX CLI (`xbox`), a .NET 11 command-line tool for building,
 releasing, and operating games on XBOX. It signs in with Microsoft Entra ID and calls
 PlayFab and Partner Center services. By default, commands show output designed for people;
 `--output json` and `--output json-compact` write machine-readable JSON.
@@ -84,7 +84,7 @@ maintained.
 
 ## Build and test
 
-- The CLI targets **.NET 10**. `Directory.Build.props` sets `Nullable=enable`,
+- The CLI targets **.NET 11**. `Directory.Build.props` sets `Nullable=enable`,
   `ImplicitUsings=enable`, and `TreatWarningsAsErrors=true`, so builds have zero warnings.
 - Validate product changes with `dotnet build`, then `dotnet test`. Unit tests are xUnit,
   in `tests/XboxDevCLI.UnitTest/`.
@@ -116,6 +116,11 @@ maintained.
   `dotnet test --collect:"XPlat Code Coverage" --settings coverage.runsettings`. Checked-in
   generated sources are excluded. Changes keep overall line coverage at or above **70%**,
   and coverage of changed lines at or above **80%**.
+- The CLI can be published with Native AOT, so it serializes JSON only through
+  `Serialization/CliJson.cs`, whose source-generated contexts in `CliJsonContext.cs` must
+  declare every type it reads or writes. Give every `JsonSerializerOptions` the
+  `CliJson.Resolver`, and build ad hoc output with `JsonObject` rather than an anonymous type.
+  Reflection-based serialization is off, so a type no context declares fails in tests.
 - Releases are single-file executables, so use `AppContext.BaseDirectory`, never
   `Assembly.Location`, which is empty there and fails the publish with IL3000.
 - `NOTICE.md` lists every package the CLI ships, with its version, license, and copyright.

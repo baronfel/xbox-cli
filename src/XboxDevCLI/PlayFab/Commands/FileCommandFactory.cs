@@ -30,6 +30,7 @@ internal static class FileCommandFactory
 
     private static readonly JsonSerializerOptions OutputOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
@@ -143,7 +144,7 @@ internal static class FileCommandFactory
         ArgumentNullException.ThrowIfNull(output);
 
         var (apiPath, request) = BuildListCall(entityId, entityType);
-        var jsonBody = JsonSerializer.Serialize(request, RequestOptions);
+        var jsonBody = CliJson.Serialize(request, RequestOptions);
 
         try
         {
@@ -290,7 +291,7 @@ internal static class FileCommandFactory
 
             // Get the file metadata (which includes the download URL)
             var (apiPath, request) = BuildListCall(entityId, entityType);
-            var response = await client.CallApiAsync(apiPath, JsonSerializer.Serialize(request, RequestOptions), cancellationToken: cancellationToken);
+            var response = await client.CallApiAsync(apiPath, CliJson.Serialize(request, RequestOptions), cancellationToken: cancellationToken);
 
             // Extract the download URL from the Metadata dictionary
             using var doc = JsonDocument.Parse(response);
@@ -837,7 +838,7 @@ internal static class FileCommandFactory
         /// </remarks>
         internal static string LockedAdvice(string recoveryOptions, EntityKey entity, string fileName)
         {
-            var body = JsonSerializer.Serialize(
+            var body = CliJson.Serialize(
                 new AbortFileUploadsRequest { Entity = entity, FileNames = new List<string> { fileName } },
                 RequestOptions);
 
@@ -924,7 +925,7 @@ internal static class FileCommandFactory
         }
 
         var (apiPath, request) = BuildDeleteCall(entityId, entityType, names);
-        var jsonBody = JsonSerializer.Serialize(request, RequestOptions);
+        var jsonBody = CliJson.Serialize(request, RequestOptions);
 
         try
         {
@@ -967,9 +968,9 @@ internal static class FileCommandFactory
             if (dataElement.TryGetProperty("Metadata", out var metadata))
             {
                 var options = compact
-                    ? new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }
+                    ? new JsonSerializerOptions { TypeInfoResolver = CliJson.Resolver, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }
                     : OutputOptions;
-                return JsonSerializer.Serialize(metadata, options);
+                return CliJson.Serialize(metadata, options);
             }
 
             return "{}";

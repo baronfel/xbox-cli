@@ -940,7 +940,7 @@ public sealed class ListMembershipResponse
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<OperationTypes>))]
 public enum OperationTypes
 {
     Created,

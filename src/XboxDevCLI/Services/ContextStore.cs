@@ -32,6 +32,7 @@ internal sealed class ContextStore
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
     };
@@ -356,7 +357,7 @@ internal sealed class ContextStore
         ContextState? state;
         try
         {
-            state = JsonSerializer.Deserialize<ContextState>(bytes, JsonOptions);
+            state = CliJson.Deserialize<ContextState>(bytes, JsonOptions);
         }
         catch (Exception exception) when (exception is JsonException or ArgumentException)
         {
@@ -406,7 +407,7 @@ internal sealed class ContextStore
                     FileMode.CreateNew,
                     FileAccess.Write,
                     FileShare.None);
-                await JsonSerializer.SerializeAsync(stream, state, JsonOptions, cancellationToken);
+                await CliJson.SerializeAsync(stream, state, JsonOptions, cancellationToken);
             }
             catch (UnauthorizedAccessException exception)
             {
@@ -454,7 +455,7 @@ internal sealed class ContextStore
             + "writable. Reading saved context still works; only saving requires write access.",
             innerException);
 
-    private sealed class ContextState
+    internal sealed class ContextState
     {
         public int Version { get; set; } = CurrentVersion;
 

@@ -51,6 +51,7 @@ internal static class EconomyCommandFactory
     /// </summary>
     private static readonly JsonSerializerOptions DeserializeOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNameCaseInsensitive = true,
     };
 
@@ -720,7 +721,7 @@ internal static class EconomyCommandFactory
             InventoryItemReference? parsed;
             try
             {
-                parsed = JsonSerializer.Deserialize<InventoryItemReference>(json, DeserializeOptions);
+                parsed = CliJson.Deserialize<InventoryItemReference>(json, DeserializeOptions);
             }
             catch (JsonException ex)
             {
@@ -762,7 +763,7 @@ internal static class EconomyCommandFactory
         List<InventoryOperation>? parsed;
         try
         {
-            parsed = JsonSerializer.Deserialize<List<InventoryOperation>>(json, DeserializeOptions);
+            parsed = CliJson.Deserialize<List<InventoryOperation>>(json, DeserializeOptions);
         }
         catch (JsonException ex)
         {

@@ -54,6 +54,7 @@ internal static class ApiPolicyCommandFactory
     /// </summary>
     private static readonly JsonSerializerOptions StatementParseOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNameCaseInsensitive = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     };
@@ -386,7 +387,7 @@ internal static class ApiPolicyCommandFactory
             List<PermissionStatement>? parsed;
             try
             {
-                parsed = root.Deserialize<List<PermissionStatement>>(StatementParseOptions);
+                parsed = CliJson.Deserialize<List<PermissionStatement>>(root, StatementParseOptions);
             }
             catch (JsonException ex)
             {

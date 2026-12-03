@@ -6,6 +6,7 @@ using XboxDevCLI.Output;
 using XboxDevCLI.CommandLine;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using XboxDevCLI.PlayFab.Generated.Admin;
 using XboxDevCLI.Services;
@@ -41,11 +42,13 @@ internal static class TitleDataCommandFactory
 
     private static readonly JsonSerializerOptions RequestOptionsIncludingNulls = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         DefaultIgnoreCondition = JsonIgnoreCondition.Never,
     };
 
     private static readonly JsonSerializerOptions SummaryOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
@@ -182,7 +185,7 @@ internal static class TitleDataCommandFactory
         var singleKey = keys is [var onlyKey] ? onlyKey : null;
 
         var (apiPath, request) = BuildGetCall(internalTier, keys);
-        var jsonBody = JsonSerializer.Serialize(request, RequestOptions);
+        var jsonBody = CliJson.Serialize(request, RequestOptions);
 
         try
         {
@@ -480,7 +483,7 @@ internal static class TitleDataCommandFactory
         foreach (var pair in data)
         {
             var (apiPath, request) = BuildSetCall(internalTier, pair.Key, pair.Value);
-            var jsonBody = JsonSerializer.Serialize(
+            var jsonBody = CliJson.Serialize(
                 request,
                 includeNullValues ? RequestOptionsIncludingNulls : RequestOptions);
 
@@ -595,9 +598,7 @@ internal static class TitleDataCommandFactory
         bool compact,
         bool dataOnly)
     {
-        object? failed = null;
-        object? unknown = null;
-        object? notSent = null;
+        var summary = new JsonObject { ["applied"] = CliJson.ToNode(applied) };
         if (failedKey is not null && exception is not null)
         {
             // Anything but a PlayFabApiException was thrown before the request was sent.
@@ -605,32 +606,32 @@ internal static class TitleDataCommandFactory
             switch (apiException?.Outcome)
             {
                 case PlayFabCallOutcome.Rejected:
-                    failed = new { key = failedKey, error = ParseErrorBody(apiException) };
+                    summary["failed"] = new JsonObject { ["key"] = failedKey, ["error"] = ParseErrorBody(apiException) };
                     break;
                 case PlayFabCallOutcome.NoResponse or PlayFabCallOutcome.Inconclusive:
-                    unknown = new
+                    var unknown = new JsonObject { ["key"] = failedKey, ["error"] = ParseErrorBody(apiException) };
+                    if (apiException.OutcomeWarning is { } warning)
                     {
-                        key = failedKey,
-                        error = ParseErrorBody(apiException),
-                        outcomeUnknown = apiException.OutcomeWarning,
-                    };
+                        unknown["outcomeUnknown"] = warning;
+                    }
+
+                    summary["unknown"] = unknown;
                     break;
                 default:
-                    notSent = new { key = failedKey, error = apiException?.FailureMessage ?? exception.Message };
+                    summary["notSent"] = new JsonObject { ["key"] = failedKey, ["error"] = apiException?.FailureMessage ?? exception.Message };
                     break;
             }
         }
 
-        var json = JsonSerializer.Serialize(new { applied, failed, unknown, notSent }, SummaryOptions);
+        var json = summary.ToJsonString(SummaryOptions);
         return Program.FormatOutput(json, compact, dataOnly);
     }
 
-    private static object ParseErrorBody(PlayFabApiException exception)
+    private static JsonNode? ParseErrorBody(PlayFabApiException exception)
     {
         try
         {
-            using var doc = JsonDocument.Parse(exception.RawBody);
-            return doc.RootElement.Clone();
+            return JsonNode.Parse(exception.RawBody);
         }
         catch (Exception parseException) when (parseException is JsonException or ArgumentException)
         {

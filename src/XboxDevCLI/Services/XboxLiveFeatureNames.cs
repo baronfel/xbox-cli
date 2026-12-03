@@ -17,7 +17,7 @@ internal static class XboxLiveFeatureNames
     {
         using Stream stream = typeof(XboxLiveFeatureNames).Assembly.GetManifestResourceStream(ResourceName)!;
         return new Dictionary<string, string>(
-            JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!,
+            CliJson.Deserialize<Dictionary<string, string>>(stream)!,
             StringComparer.OrdinalIgnoreCase);
     });
 

@@ -139,7 +139,7 @@ public sealed class CSharpEmitter
             EmitXmlDoc(sb, typeDef.Description, indent: "");
         }
 
-        sb.AppendLine("[JsonConverter(typeof(JsonStringEnumConverter))]");
+        sb.AppendLine($"[JsonConverter(typeof(JsonStringEnumConverter<{typeDef.Name}>))]");
         sb.AppendLine($"public enum {typeDef.Name}");
         sb.AppendLine("{");
 

@@ -92,7 +92,7 @@ internal static class PlaytestFields
         var fields = new JsonArray();
         foreach (var (field, value) in Flatten(document.RootElement))
         {
-            fields.Add(new JsonObject { ["field"] = field, ["value"] = value });
+            fields.Add((JsonNode)new JsonObject { ["field"] = field, ["value"] = value });
         }
 
         return new JsonObject { ["fields"] = fields }.ToJsonString();
@@ -118,7 +118,7 @@ internal static class PlaytestFields
                 right.TryGetValue(key, out var comparedValue);
                 if (!string.Equals(currentValue, comparedValue, StringComparison.Ordinal))
                 {
-                    fields.Add(new JsonObject
+                    fields.Add((JsonNode)new JsonObject
                     {
                         ["field"] = key,
                         ["current"] = currentValue ?? string.Empty,

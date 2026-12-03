@@ -34,7 +34,7 @@ public sealed class AdCampaignAttributionModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<CloudScriptRevisionOption>))]
 public enum CloudScriptRevisionOption
 {
     Live,
@@ -64,7 +64,7 @@ public sealed class ContactEmailInfoModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ContinentCode>))]
 public enum ContinentCode
 {
     AF,
@@ -77,7 +77,7 @@ public enum ContinentCode
     Unknown,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<CountryCode>))]
 public enum CountryCode
 {
     AF,
@@ -332,7 +332,7 @@ public enum CountryCode
     Unknown,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<EmailVerificationStatus>))]
 public enum EmailVerificationStatus
 {
     Unverified,
@@ -800,7 +800,7 @@ public sealed class LocationModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<LoginIdentityProvider>))]
 public enum LoginIdentityProvider
 {
     Unknown,
@@ -1166,7 +1166,7 @@ public sealed class PostFunctionResultForScheduledTaskRequest
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<PushNotificationPlatform>))]
 public enum PushNotificationPlatform
 {
     ApplePushNotificationService,
@@ -1385,7 +1385,7 @@ public sealed class SubscriptionModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SubscriptionProviderStatus>))]
 public enum SubscriptionProviderStatus
 {
     NoError,
@@ -1408,7 +1408,7 @@ public sealed class TagModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<TriggerType>))]
 public enum TriggerType
 {
     HTTP,

@@ -197,7 +197,7 @@ internal static class ConfigHistoryCommandFactory
             ErrorWriter.WriteWarning(note, stderr);
         }
 
-        string json = JsonSerializer.Serialize(history, ConfigStatusCommandFactory.OutputJson);
+        string json = CliJson.Serialize(history, ConfigStatusCommandFactory.OutputJson);
         if (output.IsTerminal)
         {
             ResultWriter.Write(json, output, stdout, stderr, envelope: false);

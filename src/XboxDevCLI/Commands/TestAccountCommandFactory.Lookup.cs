@@ -14,7 +14,7 @@ namespace XboxDevCLI.Commands;
 
 internal static partial class TestAccountCommandFactory
 {
-    private static readonly JsonSerializerOptions LookupJsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions LookupJsonOptions = new(JsonSerializerDefaults.Web) { TypeInfoResolver = CliJson.Resolver };
 
     private static Command CreateLookupCommand()
     {
@@ -156,7 +156,7 @@ internal static partial class TestAccountCommandFactory
             ErrorWriter.WriteWarning($"{account} is deleted; its batch still lists it.", stderr);
         }
 
-        string json = JsonSerializer.Serialize(outcome.Matches[0], LookupJsonOptions);
+        string json = CliJson.Serialize(outcome.Matches[0], LookupJsonOptions);
         return await RunAsync(
             () => Task.FromResult(json),
             XboxPartnerTableFormatter.FormatTestAccountLookup,

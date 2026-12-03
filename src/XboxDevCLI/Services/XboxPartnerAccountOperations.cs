@@ -21,6 +21,7 @@ internal sealed partial class XboxPartnerClient
     // A setting that isn't sent is kept, and without a seller, the service uses the developer's only seller.
     private static readonly JsonSerializerOptions AccountRequestOptions = new(JsonSerializerDefaults.Web)
     {
+        TypeInfoResolver = CliJson.Resolver,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
@@ -87,7 +88,7 @@ internal sealed partial class XboxPartnerClient
             _ => (
                 HttpMethod.Post,
                 $"xboxpartner/v1/xboxlive/{route}",
-                JsonContent.Create(new XboxLiveAccountRequest(sellerId), options: AccountRequestOptions)),
+                CliJson.Content(new XboxLiveAccountRequest(sellerId), options: AccountRequestOptions)),
             cancellationToken).ConfigureAwait(false)) + "]";
 
     private async Task<XboxPartnerOperationResult<T>> PostAccountAsync<T>(
@@ -103,7 +104,7 @@ internal sealed partial class XboxPartnerClient
             sellerId: null,
             cancellationToken,
             HttpMethod.Post,
-            JsonSerializer.Serialize(request, request.GetType(), AccountRequestOptions),
+            JsonSerializer.Serialize(request, AccountRequestOptions.GetTypeInfo(request.GetType())),
             correlationId,
             onSending).ConfigureAwait(false);
         try

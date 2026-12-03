@@ -122,7 +122,7 @@ public sealed class DataConnectionDetails
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<DataConnectionErrorState>))]
 public enum DataConnectionErrorState
 {
     OK,
@@ -201,7 +201,7 @@ public sealed class DataConnectionStatusDetails
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<DataConnectionType>))]
 public enum DataConnectionType
 {
     AzureBlobStorage,

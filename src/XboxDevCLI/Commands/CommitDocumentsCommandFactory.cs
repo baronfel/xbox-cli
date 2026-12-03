@@ -5,6 +5,7 @@ using System.CommandLine;
 using System.CommandLine.Parsing;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using XboxDevCLI.CommandLine;
 using XboxDevCLI.Output;
 using XboxDevCLI.Presentation;
@@ -332,14 +333,12 @@ internal static class CommitDocumentsCommandFactory
                                 savedEtagPath ?? "",
                             ],
                         ])
-                    : JsonSerializer.Serialize(
-                        new
-                        {
-                            result,
-                            etagFile = savedEtagPath,
-                            files,
-                        },
-                        compact ? CompactJsonOptions : PrettyJsonOptions));
+                    : new JsonObject
+                    {
+                        ["result"] = CliJson.ToNode(result, PrettyJsonOptions),
+                        ["etagFile"] = savedEtagPath,
+                        ["files"] = CliJson.ToNode(files),
+                    }.ToJsonString(compact ? CompactJsonOptions : PrettyJsonOptions));
             }
 
             if (!failed)
@@ -464,11 +463,13 @@ internal static class CommitDocumentsCommandFactory
 
     private static readonly JsonSerializerOptions PrettyJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = true,
     };
 
     private static readonly JsonSerializerOptions CompactJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = false,
     };
 

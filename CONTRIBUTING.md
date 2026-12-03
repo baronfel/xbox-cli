@@ -26,8 +26,8 @@ When you submit a pull request, a CLA bot will automatically determine whether y
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), feature band
-  `10.0.4xx` (`10.0.400` or a later patch in that band)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), feature band
+  `11.0.1xx` (`11.0.100` or a later patch in that band)
 
 ### Building
 

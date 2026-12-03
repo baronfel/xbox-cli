@@ -102,7 +102,7 @@ internal static class XboxPartnerTableFormatter
 
     private static string FormatThrough(TableView view, XboxLiveConfigurationStatus status)
     {
-        using JsonDocument document = JsonDocument.Parse(JsonSerializer.Serialize(status, ConfigStatusCommandFactory.OutputJson));
+        using JsonDocument document = JsonDocument.Parse(CliJson.Serialize(status, ConfigStatusCommandFactory.OutputJson));
         return TableFormatter.Format(document.RootElement, view);
     }
 

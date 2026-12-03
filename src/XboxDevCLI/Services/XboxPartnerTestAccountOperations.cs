@@ -70,6 +70,7 @@ internal sealed partial class XboxPartnerClient
 
     private static readonly JsonSerializerOptions CreateTestAccountsSerializerOptions = new(JsonSerializerDefaults.Web)
     {
+        TypeInfoResolver = CliJson.Resolver,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
@@ -86,7 +87,7 @@ internal sealed partial class XboxPartnerClient
         Action<string>? sending = null)
     {
         ArgumentNullException.ThrowIfNull(request);
-        string body = JsonSerializer.Serialize(request, CreateTestAccountsSerializerOptions);
+        string body = CliJson.Serialize(request, CreateTestAccountsSerializerOptions);
         using var content = new StringContent(body, Encoding.UTF8, "application/json");
         return await SendTestAccountJobAsync(HttpMethod.Post, TestAccountBatchesPath, content, cancellationToken, sending)
             .ConfigureAwait(false);
@@ -155,7 +156,7 @@ internal sealed partial class XboxPartnerClient
             BuildQueryString(
                 ("sellerId", Invariant(sellerId)),
                 ("allowNotMine", allowNotMine ? "true" : null));
-        string json = JsonSerializer.Serialize(request, CreateTestAccountsSerializerOptions);
+        string json = CliJson.Serialize(request, CreateTestAccountsSerializerOptions);
         using var content = new StringContent(json, Encoding.UTF8, "application/json");
         var (body, update, retryAfter, correlationId) = await SendTestAccountOperationAsync<TestAccountBatchUpdate>(
             HttpMethod.Patch,
@@ -240,9 +241,9 @@ internal sealed partial class XboxPartnerClient
 
         try
         {
-            T value = JsonSerializer.Deserialize<T>(
+            T value = CliJson.Deserialize<T>(
                     body,
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    new JsonSerializerOptions { TypeInfoResolver = CliJson.Resolver, PropertyNameCaseInsensitive = true })
                 ?? throw new InvalidDataException("The response was null.");
             if (!isValid(value))
             {

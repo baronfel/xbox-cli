@@ -202,8 +202,8 @@ internal static class TitleWidePublishHint
     /// <summary>The sandboxes in a configuration list that have been published, other than HIDDEN and ALL.</summary>
     private static string[] ReadPublishedSandboxes(string response) =>
     [
-        .. (JsonSerializer.Deserialize<IReadOnlyList<XboxLiveConfigurationSummary>>(
-                response, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [])
+        .. (CliJson.Deserialize<IReadOnlyList<XboxLiveConfigurationSummary>>(
+                response, new JsonSerializerOptions { TypeInfoResolver = CliJson.Resolver, PropertyNameCaseInsensitive = true }) ?? [])
             .Where(row => row.HasPublishedConfiguration && !XboxLiveConfigurationScope.IsTitleWide(row.Sandbox))
             .Select(row => row.Sandbox),
     ];

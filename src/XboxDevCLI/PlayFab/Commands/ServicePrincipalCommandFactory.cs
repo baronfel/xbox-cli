@@ -50,6 +50,7 @@ internal static class ServicePrincipalCommandFactory
     /// </summary>
     private static readonly JsonSerializerOptions GrantsParseOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNameCaseInsensitive = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     };
@@ -472,7 +473,7 @@ internal static class ServicePrincipalCommandFactory
                 return false;
             }
 
-            parsed = root.Deserialize<GrantsFile>(GrantsParseOptions);
+            parsed = CliJson.Deserialize<GrantsFile>(root, GrantsParseOptions);
         }
         catch (JsonException ex)
         {

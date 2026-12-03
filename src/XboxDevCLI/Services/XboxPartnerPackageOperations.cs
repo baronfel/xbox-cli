@@ -68,7 +68,7 @@ internal sealed partial class XboxPartnerClient
         string body = response.Body;
         try
         {
-            XboxPartnerPackageSets sets = JsonSerializer.Deserialize<XboxPartnerPackageSets>(body)
+            XboxPartnerPackageSets sets = CliJson.Deserialize<XboxPartnerPackageSets>(body)
                 ?? throw new InvalidDataException("The package set response was empty.");
             if (sets.PackageSets is null)
             {
@@ -141,7 +141,7 @@ internal sealed partial class XboxPartnerClient
             }).ConfigureAwait(false);
 
         XboxPartnerPackageResult[] found = [.. packages.OfType<XboxPartnerPackageResult>()];
-        string json = $"{{\"packageSetId\":{JsonSerializer.Serialize(main.Id)},\"{XboxPartnerPackage.Collection}\":" +
+        string json = $"{{\"packageSetId\":{CliJson.Serialize(main.Id)},\"{XboxPartnerPackage.Collection}\":" +
             $"[{string.Join(',', found.Select(package => package.RawResponse))}]}}";
         return new XboxPartnerPackageListing(json, main.Id, [.. listed.Where(missing.Contains)]);
     }
@@ -184,7 +184,7 @@ internal sealed partial class XboxPartnerClient
         XboxPartnerPackage? package;
         try
         {
-            package = JsonSerializer.Deserialize<XboxPartnerPackage>(body);
+            package = CliJson.Deserialize<XboxPartnerPackage>(body);
         }
         catch (JsonException exception)
         {

@@ -12,7 +12,7 @@ using System.Text.Json.Serialization;
 
 namespace XboxDevCLI.PlayFab.Generated.Profiles;
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<EffectType>))]
 public enum EffectType
 {
     Allow,
@@ -483,7 +483,7 @@ public sealed class GetTitlePlayersFromXboxLiveIDsRequest
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<OperationTypes>))]
 public enum OperationTypes
 {
     Created,
@@ -644,7 +644,7 @@ public sealed class SetProfileLanguageResponse
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticAggregationMethod>))]
 public enum StatisticAggregationMethod
 {
     Last,

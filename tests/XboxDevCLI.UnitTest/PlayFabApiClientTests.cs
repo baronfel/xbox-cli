@@ -4,6 +4,7 @@
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
+using XboxDevCLI.PlayFab.Generated.Data;
 using XboxDevCLI.Safety;
 using XboxDevCLI.Services;
 using XboxDevCLI.Telemetry;
@@ -857,7 +858,7 @@ public class PlayFabApiClientTests
         var config = CreateTestConfiguration();
         var auth = new FakeAuthenticationService(FakeAuthenticationService.CreateToken());
 
-        var responseJson = """{"code":200,"status":"OK","data":{"Title":"MyGame","Version":"1.0"}}""";
+        var responseJson = """{"code":200,"status":"OK","data":{"Entity":{"Id":"MyGame","Type":"title"},"ProfileVersion":1}}""";
         var handler = new MockHttpMessageHandler(
             new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -867,10 +868,10 @@ public class PlayFabApiClientTests
         using var httpClient = new HttpClient(handler) { BaseAddress = new Uri("https://ABC123.playfabapi.com/") };
         using var client = new PlayFabApiClient(config, auth, httpClient);
 
-        var result = await client.CallApiAsync<TestRequest, TestResponse>("Admin/GetTitleData", new TestRequest { Key = "x" }, CancellationToken.None);
+        var result = await client.CallApiAsync<AbortFileUploadsRequest, AbortFileUploadsResponse>("File/AbortFileUploads", new AbortFileUploadsRequest { FileNames = ["x"] }, CancellationToken.None);
 
-        Assert.Equal("MyGame", result.Title);
-        Assert.Equal("1.0", result.Version);
+        Assert.Equal("MyGame", result.Entity?.Id);
+        Assert.Equal(1, result.ProfileVersion);
     }
 
     [Fact]
@@ -880,7 +881,7 @@ public class PlayFabApiClientTests
         var auth = new FakeAuthenticationService(FakeAuthenticationService.CreateToken());
 
         // Response without a "data" wrapper — just the payload directly
-        var responseJson = """{"Title":"DirectGame","Version":"2.0"}""";
+        var responseJson = """{"Entity":{"Id":"DirectGame","Type":"title"},"ProfileVersion":2}""";
         var handler = new MockHttpMessageHandler(
             new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -890,10 +891,10 @@ public class PlayFabApiClientTests
         using var httpClient = new HttpClient(handler) { BaseAddress = new Uri("https://ABC123.playfabapi.com/") };
         using var client = new PlayFabApiClient(config, auth, httpClient);
 
-        var result = await client.CallApiAsync<TestRequest, TestResponse>("Admin/GetTitleData", new TestRequest { Key = "x" }, CancellationToken.None);
+        var result = await client.CallApiAsync<AbortFileUploadsRequest, AbortFileUploadsResponse>("File/AbortFileUploads", new AbortFileUploadsRequest { FileNames = ["x"] }, CancellationToken.None);
 
-        Assert.Equal("DirectGame", result.Title);
-        Assert.Equal("2.0", result.Version);
+        Assert.Equal("DirectGame", result.Entity?.Id);
+        Assert.Equal(2, result.ProfileVersion);
     }
 
     [Fact]
@@ -914,7 +915,7 @@ public class PlayFabApiClientTests
         using var client = new PlayFabApiClient(config, auth, httpClient);
 
         var ex = await Assert.ThrowsAsync<PlayFabApiException>(
-            () => client.CallApiAsync<TestRequest, TestResponse>("Admin/GetTitleData", new TestRequest { Key = "x" }, CancellationToken.None));
+            () => client.CallApiAsync<AbortFileUploadsRequest, AbortFileUploadsResponse>("File/AbortFileUploads", new AbortFileUploadsRequest { FileNames = ["x"] }, CancellationToken.None));
 
         Assert.Equal(PlayFabCallOutcome.Succeeded, ex.Outcome);
         Assert.Equal(200, ex.HttpStatusCode);
@@ -1112,15 +1113,4 @@ public class PlayFabApiClientTests
         Assert.Contains("PlayFab:MaxResponseBytes", stderr.ToString());
         Assert.Contains("outcome is unknown", stderr.ToString());
     }
-}
-
-internal class TestRequest
-{
-    public string? Key { get; set; }
-}
-
-internal class TestResponse
-{
-    public string? Title { get; set; }
-    public string? Version { get; set; }
 }

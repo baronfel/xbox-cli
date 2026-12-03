@@ -12,7 +12,7 @@ using System.Text.Json.Serialization;
 
 namespace XboxDevCLI.PlayFab.Generated.Experimentation;
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AnalysisTaskState>))]
 public enum AnalysisTaskState
 {
     Waiting,
@@ -317,7 +317,7 @@ public sealed class ExperimentExclusionGroup
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ExperimentState>))]
 public enum ExperimentState
 {
     New,
@@ -326,7 +326,7 @@ public enum ExperimentState
     Deleted,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ExperimentType>))]
 public enum ExperimentType
 {
     Active,

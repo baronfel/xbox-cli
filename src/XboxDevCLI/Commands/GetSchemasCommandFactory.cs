@@ -5,6 +5,7 @@ using System.CommandLine;
 using System.CommandLine.Parsing;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using XboxDevCLI.CommandLine;
 using XboxDevCLI.Output;
 using XboxDevCLI.Services;
@@ -262,7 +263,7 @@ internal static class GetSchemasCommandFactory
             }
 
             XconSchemaVersion[] versions =
-                JsonSerializer.Deserialize<XconSchemaVersion[]>(versionsJson, JsonOptions) ??
+                CliJson.Deserialize<XconSchemaVersion[]>(versionsJson, JsonOptions) ??
                 throw new JsonException("The schema version list response was invalid.");
             XconSchemaVersion? selected = version.HasValue
                 ? versions.FirstOrDefault(candidate => candidate.Version == version.Value)
@@ -282,7 +283,7 @@ internal static class GetSchemasCommandFactory
             if (output.IsTerminal)
             {
                 ResultWriter.Write(
-                    JsonSerializer.Serialize(new { type = normalizedType, version = selected.Version, @namespace = selected.Namespace }),
+                    new JsonObject { ["type"] = normalizedType, ["version"] = selected.Version, ["namespace"] = selected.Namespace }.ToJsonString(),
                     output,
                     stdout,
                     stderr,
@@ -294,14 +295,12 @@ internal static class GetSchemasCommandFactory
                 ? XboxPartnerTableFormatter.FormatRows(
                     output.TableView,
                     [[normalizedType, versionText, selected.Namespace]])
-                : JsonSerializer.Serialize(
-                    new
-                    {
-                        type = normalizedType,
-                        version = selected.Version,
-                        @namespace = selected.Namespace,
-                    },
-                    output.IsCompact ? CompactJsonOptions : PrettyJsonOptions));
+                : new JsonObject
+                {
+                    ["type"] = normalizedType,
+                    ["version"] = selected.Version,
+                    ["namespace"] = selected.Namespace,
+                }.ToJsonString(output.IsCompact ? CompactJsonOptions : PrettyJsonOptions));
             return 0;
         }
         catch (XboxPartnerApiException ex) when (!cancellationToken.IsCancellationRequested)
@@ -342,7 +341,7 @@ internal static class GetSchemasCommandFactory
                         .ConfigureAwait(false);
                 }
 
-                string[] types = JsonSerializer.Deserialize<string[]>(typesJson, JsonOptions)
+                string[] types = CliJson.Deserialize<string[]>(typesJson, JsonOptions)
                     ?? throw new JsonException(
                         "The schema type list response was invalid.");
                 if (string.IsNullOrWhiteSpace(destination))
@@ -398,7 +397,7 @@ internal static class GetSchemasCommandFactory
                 }
 
                 XconSchemaVersion[] versions =
-                    JsonSerializer.Deserialize<XconSchemaVersion[]>(
+                    CliJson.Deserialize<XconSchemaVersion[]>(
                         versionsJson,
                         JsonOptions) ??
                     throw new JsonException(
@@ -406,8 +405,8 @@ internal static class GetSchemasCommandFactory
                 if (output.IsTerminal)
                 {
                     ResultWriter.Write(
-                        JsonSerializer.Serialize(versions.Select(schemaVersion =>
-                            new { version = schemaVersion.Version, @namespace = schemaVersion.Namespace })),
+                        new JsonArray([.. versions.Select(schemaVersion =>
+                            new JsonObject { ["version"] = schemaVersion.Version, ["namespace"] = schemaVersion.Namespace })]).ToJsonString(),
                         output with { Terminal = XboxLiveTerminalViews.SchemaVersions },
                         stdout,
                         stderr,
@@ -456,7 +455,7 @@ internal static class GetSchemasCommandFactory
             if (output.IsTerminal)
             {
                 ResultWriter.Write(
-                    JsonSerializer.Serialize(new { type = normalizedType, version = version.Value, path = schemaPath }),
+                    new JsonObject { ["type"] = normalizedType, ["version"] = version.Value, ["path"] = schemaPath }.ToJsonString(),
                     output,
                     stdout,
                     stderr,
@@ -478,14 +477,12 @@ internal static class GetSchemasCommandFactory
                                 System.Globalization.CultureInfo.InvariantCulture),
                         ],
                     ])
-                : JsonSerializer.Serialize(
-                    new
-                    {
-                        type = normalizedType,
-                        version = version.Value,
-                        path = schemaPath,
-                    },
-                    compact ? CompactJsonOptions : PrettyJsonOptions));
+                : new JsonObject
+                {
+                    ["type"] = normalizedType,
+                    ["version"] = version.Value,
+                    ["path"] = schemaPath,
+                }.ToJsonString(compact ? CompactJsonOptions : PrettyJsonOptions));
             return 0;
         }
 
@@ -504,16 +501,19 @@ internal static class GetSchemasCommandFactory
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNameCaseInsensitive = true,
     };
 
     private static readonly JsonSerializerOptions PrettyJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = true,
     };
 
     private static readonly JsonSerializerOptions CompactJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = false,
     };
 
@@ -538,7 +538,7 @@ internal static class GetSchemasCommandFactory
                     .GetSchemaVersionsAsync(type, cancellationToken)
                     .ConfigureAwait(false);
                 XconSchemaVersion[] versions =
-                    JsonSerializer.Deserialize<XconSchemaVersion[]>(
+                    CliJson.Deserialize<XconSchemaVersion[]>(
                         versionsJson,
                         JsonOptions) ??
                     throw new JsonException("The schema version list response was invalid.");
@@ -570,7 +570,7 @@ internal static class GetSchemasCommandFactory
 
         if (output.IsTerminal)
         {
-            ResultWriter.Write(JsonSerializer.Serialize(savedPaths), output, stdout, stderr, envelope: false);
+            ResultWriter.Write(CliJson.Serialize(savedPaths), output, stdout, stderr, envelope: false);
             return;
         }
 
@@ -578,7 +578,7 @@ internal static class GetSchemasCommandFactory
             ? XboxPartnerTableFormatter.FormatRows(
                 output.TableView,
                 tableRows)
-            : JsonSerializer.Serialize(
+            : CliJson.Serialize(
                 savedPaths,
                 output.IsCompact ? CompactJsonOptions : PrettyJsonOptions));
     }
@@ -643,5 +643,5 @@ internal static class GetSchemasCommandFactory
         }
     }
 
-    private sealed record XconSchemaVersion(int Version, string Namespace);
+    internal sealed record XconSchemaVersion(int Version, string Namespace);
 }

@@ -36,7 +36,7 @@ internal static class ConfigRestoreCommandFactory
     private const string WorkingView = "working";
     private const string PublishedView = "published";
 
-    private static readonly JsonSerializerOptions OutputJson = new();
+    private static readonly JsonSerializerOptions OutputJson = new() { TypeInfoResolver = CliJson.Resolver };
 
     /// <summary>One row per document the restore saves or keeps.</summary>
     internal static TableView RestoreTableView { get; } = new(
@@ -579,7 +579,7 @@ internal static class ConfigRestoreCommandFactory
         if (output.IsTerminal)
         {
             ResultWriter.WriteAfterSteps(
-                JsonSerializer.Serialize(result, OutputJson),
+                CliJson.Serialize(result, OutputJson),
                 output,
                 () => XboxLiveTerminalViews.Restored(result, draft, failed),
                 stdout,
@@ -599,7 +599,7 @@ internal static class ConfigRestoreCommandFactory
             return;
         }
 
-        stdout.WriteLine(PlayFabApiClient.FormatJson(JsonSerializer.Serialize(result, OutputJson), output.IsCompact));
+        stdout.WriteLine(PlayFabApiClient.FormatJson(CliJson.Serialize(result, OutputJson), output.IsCompact));
     }
 
     /// <summary>

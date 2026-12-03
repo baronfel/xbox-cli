@@ -14,25 +14,17 @@ its license requires.
 | Azure.Identity | 1.21.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/Azure/azure-sdk-for-net |
 | Azure.Monitor.OpenTelemetry.Exporter | 1.10.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/Azure/azure-sdk-for-net |
 | Microsoft.Bcl.AsyncInterfaces | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration.Abstractions | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration.Binder | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration.EnvironmentVariables | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration.FileExtensions | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Configuration.Json | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.Configuration | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.Configuration.Binder | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.Configuration.EnvironmentVariables | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.Configuration.FileExtensions | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.Configuration.Json | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
 | Microsoft.Extensions.DependencyInjection | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Diagnostics.Abstractions | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.FileProviders.Abstractions | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.FileProviders.Physical | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.FileSystemGlobbing | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Hosting.Abstractions | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.FileProviders.Physical | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
+| Microsoft.Extensions.FileSystemGlobbing | 11.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
 | Microsoft.Extensions.Logging | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Logging.Abstractions | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
 | Microsoft.Extensions.Logging.Configuration | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Options | 10.0.10 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
 | Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
-| Microsoft.Extensions.Primitives | 10.0.11 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/dotnet/dotnet |
 | Microsoft.Identity.Client | 4.92.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/microsoft-authentication-library-for-dotnet |
 | Microsoft.Identity.Client.Extensions.Msal | 4.92.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/microsoft-authentication-library-for-dotnet |
 | Microsoft.IdentityModel.Abstractions | 8.14.0 | MIT | © Microsoft Corporation. All rights reserved. | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
@@ -72,24 +64,16 @@ These components are licensed under the MIT License:
 - Azure.Monitor.OpenTelemetry.Exporter: © Microsoft Corporation. All rights reserved.
 - Microsoft.Bcl.AsyncInterfaces: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Configuration: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Configuration.Abstractions: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Configuration.Binder: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Configuration.EnvironmentVariables: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Configuration.FileExtensions: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Configuration.Json: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.DependencyInjection: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.DependencyInjection.Abstractions: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Diagnostics.Abstractions: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.FileProviders.Abstractions: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.FileProviders.Physical: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.FileSystemGlobbing: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Hosting.Abstractions: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Logging: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Logging.Abstractions: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Logging.Configuration: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Options: © Microsoft Corporation. All rights reserved.
 - Microsoft.Extensions.Options.ConfigurationExtensions: © Microsoft Corporation. All rights reserved.
-- Microsoft.Extensions.Primitives: © Microsoft Corporation. All rights reserved.
 - Microsoft.Identity.Client: © Microsoft Corporation. All rights reserved.
 - Microsoft.Identity.Client.Extensions.Msal: © Microsoft Corporation. All rights reserved.
 - Microsoft.IdentityModel.Abstractions: © Microsoft Corporation. All rights reserved.

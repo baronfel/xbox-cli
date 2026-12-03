@@ -192,7 +192,7 @@ public sealed class GetEntityTokenResponse
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<IdentifiedDeviceType>))]
 public enum IdentifiedDeviceType
 {
     Unknown,
@@ -207,7 +207,7 @@ public enum IdentifiedDeviceType
     Nintendo,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<LoginIdentityProvider>))]
 public enum LoginIdentityProvider
 {
     Unknown,

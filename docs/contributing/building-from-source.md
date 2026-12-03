@@ -10,7 +10,7 @@ Build the XBOX CLI yourself from a clone of the repository with the .NET SDK. Re
 
 ## Before you begin
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later.
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) or later.
 
 ## Restore and build
 
@@ -50,6 +50,21 @@ identifier you want:
 ```bash
 dotnet publish src/XboxDevCLI/XboxDevCLI.csproj --configuration Release --runtime linux-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
+
+## Native AOT publishing
+
+You can also publish a native executable with Native AOT, which starts faster and doesn't need
+the .NET runtime. Native AOT compiles for the platform you build on, so publish each runtime
+identifier on a machine of that operating system:
+
+```bash
+dotnet publish src/XboxDevCLI/XboxDevCLI.csproj --configuration Release --runtime osx-arm64 -p:PublishAot=true
+```
+
+Native AOT needs the platform's native toolchain, such as Xcode command-line tools on macOS or
+the Visual Studio C++ build tools on Windows. See
+[Native AOT deployment](https://learn.microsoft.com/dotnet/core/deploying/native-aot/) for the
+requirements.
 
 ## PlayFab code generation
 

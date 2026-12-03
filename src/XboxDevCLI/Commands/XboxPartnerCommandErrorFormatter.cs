@@ -123,7 +123,7 @@ internal static class XboxPartnerCommandErrorFormatter
                     .ToArray();
             }
 
-            return PlayFabApiClient.FormatJson(JsonSerializer.Serialize(sanitized), compact);
+            return PlayFabApiClient.FormatJson(CliJson.Serialize(sanitized), compact);
         }
         catch (Exception parseException) when (parseException is JsonException or ArgumentException
             or InvalidOperationException)
@@ -158,7 +158,7 @@ internal static class XboxPartnerCommandErrorFormatter
             }
 
             sanitized["retryAfterSeconds"] = seconds;
-            return PlayFabApiClient.FormatJson(JsonSerializer.Serialize(sanitized), compact);
+            return PlayFabApiClient.FormatJson(CliJson.Serialize(sanitized), compact);
         }
     }
 

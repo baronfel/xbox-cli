@@ -34,7 +34,7 @@ internal sealed partial class XboxPartnerClient
         CancellationToken cancellationToken,
         Action? onSending = null) =>
         SendBindingAsync(
-            HttpMethod.Put, sellerId, storeId, JsonSerializer.Serialize(new { primaryTitleId }), correlationId,
+            HttpMethod.Put, sellerId, storeId, new System.Text.Json.Nodes.JsonObject { ["primaryTitleId"] = primaryTitleId }.ToJsonString(), correlationId,
             onSending, cancellationToken);
 
     /// <summary>

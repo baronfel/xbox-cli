@@ -391,7 +391,7 @@ public sealed class ObjectResult
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<OperationTypes>))]
 public enum OperationTypes
 {
     Created,

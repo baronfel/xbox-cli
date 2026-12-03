@@ -32,7 +32,7 @@ internal static class XboxLiveTerminalViews
 
     /// <summary>A configuration's versions, its last publish, and the documents that differ.</summary>
     internal static TerminalView ConfigurationStatus { get; } = TerminalView.Rows(context => StatusRows(
-        context.Payload.Deserialize<XboxLiveConfigurationStatus>(ConfigStatusCommandFactory.OutputJson)!));
+        CliJson.Deserialize<XboxLiveConfigurationStatus>(context.Payload, ConfigStatusCommandFactory.OutputJson)!));
 
     private static IEnumerable<StatusRow> StatusRows(XboxLiveConfigurationStatus status)
     {
@@ -75,7 +75,7 @@ internal static class XboxLiveTerminalViews
 
     /// <summary>The two sides compared, and the documents that differ.</summary>
     internal static TerminalView ConfigurationDiff { get; } = TerminalView.Rows(context => DiffRows(
-        context.Payload.Deserialize<XboxLiveConfigurationDiff>(ConfigDiffCommandFactory.OutputJson)!));
+        CliJson.Deserialize<XboxLiveConfigurationDiff>(context.Payload, ConfigDiffCommandFactory.OutputJson)!));
 
     private static IEnumerable<StatusRow> DiffRows(XboxLiveConfigurationDiff diff)
     {

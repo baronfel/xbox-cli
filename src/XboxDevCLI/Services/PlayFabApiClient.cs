@@ -63,12 +63,14 @@ public class PlayFabApiClient : IDisposable
 
     private static readonly JsonSerializerOptions PrettyPrintOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = null, // PlayFab uses PascalCase
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
     };
@@ -474,7 +476,7 @@ public class PlayFabApiClient : IDisposable
         where TRequest : class
         where TResponse : class
     {
-        var jsonBody = JsonSerializer.Serialize(request, SerializerOptions);
+        var jsonBody = CliJson.Serialize(request, SerializerOptions);
         var response = await CallApiWithStatusAsync(apiPath, jsonBody, confirmedDestructive, cancellationToken);
 
         try
@@ -501,17 +503,18 @@ public class PlayFabApiClient : IDisposable
         using var doc = JsonDocument.Parse(responseJson);
         if (doc.RootElement.TryGetProperty("data", out var dataElement))
         {
-            return JsonSerializer.Deserialize<TResponse>(dataElement.GetRawText(), SerializerOptions)
+            return CliJson.Deserialize<TResponse>(dataElement.GetRawText(), SerializerOptions)
                 ?? throw new InvalidOperationException("PlayFab response 'data' field deserialized to null.");
         }
 
         // Some responses may not have a "data" wrapper — try deserializing the whole response
-        return JsonSerializer.Deserialize<TResponse>(responseJson, SerializerOptions)
+        return CliJson.Deserialize<TResponse>(responseJson, SerializerOptions)
             ?? throw new InvalidOperationException("PlayFab response deserialized to null.");
     }
 
     private static readonly JsonSerializerOptions CompactOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = false,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
@@ -531,8 +534,8 @@ public class PlayFabApiClient : IDisposable
         {
             using var doc = JsonDocument.Parse(json);
             return compact
-                ? JsonSerializer.Serialize(doc, CompactOptions)
-                : JsonSerializer.Serialize(doc, PrettyPrintOptions);
+                ? CliJson.Serialize(doc, CompactOptions)
+                : CliJson.Serialize(doc, PrettyPrintOptions);
         }
         catch (Exception ex) when (ex is JsonException or ArgumentException)
         {

@@ -26,7 +26,7 @@ internal sealed partial class XboxPartnerClient
                 HttpMethod.Post,
                 WebServicesPath,
                 // The service takes a page size or a continuation token, not both.
-                JsonContent.Create(
+                CliJson.Content(
                     new XboxLiveWebServicesRequest(sellerId, token is null ? ListPageSize : null, token),
                     options: AccountRequestOptions)),
             cancellationToken,

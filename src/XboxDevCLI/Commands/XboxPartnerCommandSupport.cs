@@ -686,9 +686,9 @@ internal static class XboxPartnerCommandSupport
     {
         try
         {
-            return JsonSerializer.Deserialize<T>(
+            return CliJson.Deserialize<T>(
                     response,
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    new JsonSerializerOptions { TypeInfoResolver = CliJson.Resolver, PropertyNameCaseInsensitive = true })
                 ?? throw new JsonException("The response was null.");
         }
         catch (JsonException exception)

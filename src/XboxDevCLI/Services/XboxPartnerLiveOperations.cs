@@ -62,13 +62,13 @@ internal sealed partial class XboxPartnerClient
             string initializationResponse = await SendAsync(
                 HttpMethod.Post,
                 "xboxpartner/v1/xboxlive/achievement-images/upload/initialize",
-                JsonContent.Create(new XboxLiveImageUploadInitializeRequest(
+                CliJson.Content(new XboxLiveImageUploadInitializeRequest(
                     sellerId, scid, Path.GetFileName(filePath), file.Length)),
                 cancellationToken).ConfigureAwait(false);
             XboxLiveImageUploadInitialization initialization;
             try
             {
-                initialization = JsonSerializer.Deserialize<XboxLiveImageUploadInitialization>(
+                initialization = CliJson.Deserialize<XboxLiveImageUploadInitialization>(
                     initializationResponse) ?? throw new JsonException();
             }
             catch (Exception ex) when (ex is JsonException or ArgumentException)
@@ -102,7 +102,7 @@ internal sealed partial class XboxPartnerClient
                 responseBody = await SendAsync(
                     HttpMethod.Post,
                     "xboxpartner/v1/xboxlive/achievement-images/upload/register",
-                    JsonContent.Create(new XboxLiveImageUploadRegisterRequest(
+                    CliJson.Content(new XboxLiveImageUploadRegisterRequest(
                         sellerId, scid, initialization.XfusId, initialization.UploadToken)),
                     cancellationToken,
                     () => registrationAttempted = true).ConfigureAwait(false);
@@ -203,7 +203,7 @@ internal sealed partial class XboxPartnerClient
         string response = await SendAsync(
             HttpMethod.Post,
             "xboxpartner/v1/xboxlive/achievement-image",
-            JsonContent.Create(new XboxLiveAchievementImageRequest(sellerId, scid, assetId)),
+            CliJson.Content(new XboxLiveAchievementImageRequest(sellerId, scid, assetId)),
             cancellationToken).ConfigureAwait(false);
         return ParseAchievementImage(response);
     }
@@ -224,7 +224,7 @@ internal sealed partial class XboxPartnerClient
             token => (
                 HttpMethod.Post,
                 "xboxpartner/v1/xboxlive/achievement-images",
-                JsonContent.Create(new XboxLiveAchievementImagesRequest(
+                CliJson.Content(new XboxLiveAchievementImagesRequest(
                     sellerId,
                     scid,
                     token is null ? AchievementImagesPageSize : null,
@@ -241,7 +241,7 @@ internal sealed partial class XboxPartnerClient
         try
         {
             XboxLiveAchievementImage? image =
-                JsonSerializer.Deserialize<XboxLiveAchievementImage>(rawImage);
+                CliJson.Deserialize<XboxLiveAchievementImage>(rawImage);
             ValidateAchievementImage(image);
             return image!;
         }
@@ -264,7 +264,7 @@ internal sealed partial class XboxPartnerClient
             }
 
             XboxLiveAchievementImage? image =
-                document.RootElement.Deserialize<XboxLiveAchievementImage>();
+                CliJson.Deserialize<XboxLiveAchievementImage>(document.RootElement);
             ValidateAchievementImage(image);
             return image! with { RawResponse = response };
         }
@@ -310,7 +310,7 @@ internal sealed partial class XboxPartnerClient
             token => (
                 HttpMethod.Post,
                 "xboxpartner/v1/xboxlive/configurations",
-                JsonContent.Create(new XboxLiveConfigurationsRequest(
+                CliJson.Content(new XboxLiveConfigurationsRequest(
                     pageSeller,
                     pageScid,
                     token is null ? ListPageSize : null,
@@ -369,7 +369,7 @@ internal sealed partial class XboxPartnerClient
             : null;
         return (await SendConfigurationOperationAsync(
             "xboxpartner/v1/xboxlive/configurations/get",
-            JsonContent.Create(new XboxLiveConfigurationStatusRequest(
+            CliJson.Content(new XboxLiveConfigurationStatusRequest(
                 sellerId,
                 scid,
                 titleId,
@@ -414,7 +414,7 @@ internal sealed partial class XboxPartnerClient
             token => (
                 HttpMethod.Post,
                 "xboxpartner/v1/xboxlive/configurations/history",
-                JsonContent.Create(new XboxLiveConfigurationHistoryRequest(
+                CliJson.Content(new XboxLiveConfigurationHistoryRequest(
                     sellerId,
                     scid,
                     validatedSandbox,
@@ -432,7 +432,7 @@ internal sealed partial class XboxPartnerClient
         XboxLiveHistoryEntry? entry;
         try
         {
-            entry = JsonSerializer.Deserialize<XboxLiveHistoryEntry>(item);
+            entry = CliJson.Deserialize<XboxLiveHistoryEntry>(item);
         }
         catch (JsonException ex)
         {
@@ -491,7 +491,7 @@ internal sealed partial class XboxPartnerClient
         using HttpResponseMessage response = await SendResponseAsync(
             HttpMethod.Post,
             "xboxpartner/v1/xboxlive/documents",
-            JsonContent.Create(new XboxLiveGetDocumentsApiRequest(
+            CliJson.Content(new XboxLiveGetDocumentsApiRequest(
                 sellerId,
                 request.DocumentType,
                 request.Scid,
@@ -547,7 +547,7 @@ internal sealed partial class XboxPartnerClient
         ValidateDocumentTarget(request.DocumentType, request.Scid, request.TitleId);
         return await SendConfigurationOperationAsync(
             "xboxpartner/v1/xboxlive/documents/commit",
-            JsonContent.Create(new XboxLiveCommitDocumentsApiRequest(
+            CliJson.Content(new XboxLiveCommitDocumentsApiRequest(
                 sellerId,
                 request.DocumentType,
                 request.Scid,
@@ -585,7 +585,7 @@ internal sealed partial class XboxPartnerClient
 
         return await SendConfigurationOperationAsync(
             "xboxpartner/v1/xboxlive/publish",
-            JsonContent.Create(new XboxLivePublishApiRequest(
+            CliJson.Content(new XboxLivePublishApiRequest(
                 sellerId,
                 request.Scid,
                 request.Sandbox,
@@ -613,7 +613,7 @@ internal sealed partial class XboxPartnerClient
         ValidateSellerId(sellerId);
         return await SendConfigurationOperationAsync(
             "xboxpartner/v1/xboxlive/account/publish",
-            JsonContent.Create(new XboxLiveAccountPublishApiRequest(sellerId, validateOnly)),
+            CliJson.Content(new XboxLiveAccountPublishApiRequest(sellerId, validateOnly)),
             sellerId, scid: null, titleId: null, ParseAccountPublishResponse, cancellationToken,
             targetResolved: null, onSending)
             .ConfigureAwait(false);
@@ -659,7 +659,7 @@ internal sealed partial class XboxPartnerClient
     {
         try
         {
-            return JsonSerializer.Deserialize<T>(response, OperationResponseOptions)
+            return CliJson.Deserialize<T>(response, OperationResponseOptions)
                 ?? throw new JsonException("The response was null.");
         }
         catch (JsonException exception)
@@ -669,7 +669,7 @@ internal sealed partial class XboxPartnerClient
     }
 
     private static readonly JsonSerializerOptions OperationResponseOptions =
-        new() { PropertyNameCaseInsensitive = true };
+        new() { TypeInfoResolver = CliJson.Resolver, PropertyNameCaseInsensitive = true };
 
     public async Task<string> GetXboxLivePublishStatusAsync(
         long? sellerId,
@@ -684,7 +684,7 @@ internal sealed partial class XboxPartnerClient
         ValidateSandbox(sandbox, nameof(sandbox));
         return (await SendConfigurationOperationAsync(
             "xboxpartner/v1/xboxlive/publish/status",
-            JsonContent.Create(new XboxLivePublishStatusRequest(
+            CliJson.Content(new XboxLivePublishStatusRequest(
                 sellerId,
                 scid,
                 sandbox,

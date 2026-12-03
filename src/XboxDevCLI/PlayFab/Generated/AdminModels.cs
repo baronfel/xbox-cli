@@ -474,7 +474,7 @@ public sealed class ApiCondition
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AuthTokenType>))]
 public enum AuthTokenType
 {
     Email,
@@ -872,7 +872,7 @@ public sealed class ChurnPredictionSegmentFilter
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ChurnRiskLevel>))]
 public enum ChurnRiskLevel
 {
     NoData,
@@ -993,7 +993,7 @@ public sealed class CloudScriptVersionStatus
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<Conditionals>))]
 public enum Conditionals
 {
     Any,
@@ -1045,7 +1045,7 @@ public sealed class ContentInfo
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ContinentCode>))]
 public enum ContinentCode
 {
     AF,
@@ -1058,7 +1058,7 @@ public enum ContinentCode
     Unknown,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<CountryCode>))]
 public enum CountryCode
 {
     AF,
@@ -1591,7 +1591,7 @@ public sealed class CreateTaskResult
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<Currency>))]
 public enum Currency
 {
     AED,
@@ -2227,7 +2227,7 @@ public sealed class DeleteTitleResult
 {
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<EffectType>))]
 public enum EffectType
 {
     Allow,
@@ -2250,7 +2250,7 @@ public sealed class EmailNotificationSegmentAction
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<EmailVerificationStatus>))]
 public enum EmailVerificationStatus
 {
     Unverified,
@@ -2529,7 +2529,7 @@ public sealed class FirstLoginTimespanSegmentFilter
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<GenericErrorCodes>))]
 public enum GenericErrorCodes
 {
     Success,
@@ -5070,7 +5070,7 @@ public sealed class LocationSegmentFilter
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<LoginIdentityProvider>))]
 public enum LoginIdentityProvider
 {
     Unknown,
@@ -5775,7 +5775,7 @@ public sealed class PushNotificationContent
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<PushNotificationPlatform>))]
 public enum PushNotificationPlatform
 {
     ApplePushNotificationService,
@@ -5818,7 +5818,7 @@ public sealed class PushNotificationSegmentFilter
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<PushSetupPlatform>))]
 public enum PushSetupPlatform
 {
     GCM,
@@ -6019,7 +6019,7 @@ public sealed class ResetUserStatisticsResult
 {
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ResolutionOutcome>))]
 public enum ResolutionOutcome
 {
     Revoke,
@@ -6087,7 +6087,7 @@ public sealed class ResultTableNode
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ResultTableNodeType>))]
 public enum ResultTableNodeType
 {
     ItemId,
@@ -6317,7 +6317,7 @@ public sealed class ScheduledTask
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ScheduledTaskType>))]
 public enum ScheduledTaskType
 {
     CloudScript,
@@ -6496,7 +6496,7 @@ public sealed class SegmentAndDefinition
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SegmentCountryCode>))]
 public enum SegmentCountryCode
 {
     AF,
@@ -6750,7 +6750,7 @@ public enum SegmentCountryCode
     ZW,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SegmentCurrency>))]
 public enum SegmentCurrency
 {
     AED,
@@ -6917,7 +6917,7 @@ public enum SegmentCurrency
     ZWD,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SegmentFilterComparison>))]
 public enum SegmentFilterComparison
 {
     GreaterThan,
@@ -6931,7 +6931,7 @@ public enum SegmentFilterComparison
     NotContains,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SegmentLoginIdentityProvider>))]
 public enum SegmentLoginIdentityProvider
 {
     Unknown,
@@ -7014,7 +7014,7 @@ public sealed class SegmentOrDefinition
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SegmentPushNotificationDevicePlatform>))]
 public enum SegmentPushNotificationDevicePlatform
 {
     ApplePushNotificationService,
@@ -7364,7 +7364,7 @@ public sealed class SharedSecret
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SourceType>))]
 public enum SourceType
 {
     Admin,
@@ -7376,7 +7376,7 @@ public enum SourceType
     API,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticAggregationMethod>))]
 public enum StatisticAggregationMethod
 {
     Last,
@@ -7407,7 +7407,7 @@ public sealed class StatisticModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticResetIntervalOption>))]
 public enum StatisticResetIntervalOption
 {
     Never,
@@ -7451,7 +7451,7 @@ public sealed class StatisticSegmentFilter
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticVersionArchivalStatus>))]
 public enum StatisticVersionArchivalStatus
 {
     NotScheduled,
@@ -7461,7 +7461,7 @@ public enum StatisticVersionArchivalStatus
     Complete,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticVersionStatus>))]
 public enum StatisticVersionStatus
 {
     Active,
@@ -7579,7 +7579,7 @@ public sealed class SubscriptionModel
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SubscriptionProviderStatus>))]
 public enum SubscriptionProviderStatus
 {
     NoError,
@@ -7778,7 +7778,7 @@ public sealed class TaskInstanceBasicSummary
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<TaskInstanceStatus>))]
 public enum TaskInstanceStatus
 {
     Succeeded,
@@ -7789,7 +7789,7 @@ public enum TaskInstanceStatus
     Stalled,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<TitleActivationStatus>))]
 public enum TitleActivationStatus
 {
     None,
@@ -8672,7 +8672,7 @@ public sealed class UserCustomIdInfo
 /// <summary>
 /// Indicates whether a given data key is private (readable only by the player) or public (readable by all players). When a player makes a GetUserData request about another player, only keys marked Public will be returned.
 /// </summary>
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<UserDataPermission>))]
 public enum UserDataPermission
 {
     Private,
@@ -8727,7 +8727,7 @@ public sealed class UserFacebookInstantGamesIdInfo
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<UserFamilyType>))]
 public enum UserFamilyType
 {
     None,
@@ -8869,7 +8869,7 @@ public sealed class UserOpenIdInfo
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<UserOrigination>))]
 public enum UserOrigination
 {
     Organic,

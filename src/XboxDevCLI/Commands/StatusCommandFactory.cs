@@ -4,6 +4,7 @@
 using System.CommandLine;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Identity.Client;
 using XboxDevCLI.CommandLine;
@@ -48,7 +49,7 @@ internal static class StatusCommandFactory
             {
                 if (asJson)
                 {
-                    Console.WriteLine(SerializeStatus(new { signedIn = false }, compact));
+                    Console.WriteLine(SerializeStatus(new JsonObject { ["signedIn"] = false }, compact));
                     return 0;
                 }
 
@@ -75,16 +76,16 @@ internal static class StatusCommandFactory
 
             if (asJson)
             {
-                var payload = new
+                var payload = new JsonObject
                 {
-                    signedIn = true,
-                    username = account.Username,
-                    homeAccountId = account.HomeAccountId?.Identifier,
-                    environment = account.Environment,
-                    tenantId = token?.TenantId,
-                    tokenType = token?.TokenType,
-                    tokenExpiresAt = token?.ExpiresOn,
-                    scopes = token?.Scopes?.ToArray(),
+                    ["signedIn"] = true,
+                    ["username"] = account.Username,
+                    ["homeAccountId"] = account.HomeAccountId?.Identifier,
+                    ["environment"] = account.Environment,
+                    ["tenantId"] = token?.TenantId,
+                    ["tokenType"] = token?.TokenType,
+                    ["tokenExpiresAt"] = token?.ExpiresOn,
+                    ["scopes"] = CliJson.ToNode(token?.Scopes?.ToArray()),
                 };
                 Console.WriteLine(SerializeStatus(payload, compact));
                 return 0;
@@ -141,8 +142,8 @@ internal static class StatusCommandFactory
     /// </summary>
     private static string ErrorJson(string? authenticationMode, string error, bool compact) =>
         authenticationMode is null
-            ? SerializeStatus(new { signedIn = false, error }, compact)
-            : SerializeStatus(new { signedIn = false, authenticationMode, error }, compact);
+            ? SerializeStatus(new JsonObject { ["signedIn"] = false, ["error"] = error }, compact)
+            : SerializeStatus(new JsonObject { ["signedIn"] = false, ["authenticationMode"] = authenticationMode, ["error"] = error }, compact);
 
     /// <summary>
     /// Reports a service-principal mode by acquiring an app-only token and describing it from its
@@ -175,19 +176,19 @@ internal static class StatusCommandFactory
         var claims = AccessTokenClaims.TryDecode(token.AccessToken);
         if (asJson)
         {
-            Console.WriteLine(SerializeStatus(new
+            Console.WriteLine(SerializeStatus(new JsonObject
             {
-                signedIn = true,
-                authenticationMode = mode,
-                principalType = claims?.PrincipalType ?? "unknown",
-                tenantId = claims?.TenantId ?? token.TenantId,
-                appId = claims?.AppId,
-                objectId = claims?.ObjectId,
-                audience = claims?.Audience,
-                roles = claims?.Roles.ToArray() ?? [],
-                tokenType = token.TokenType,
-                tokenExpiresAt = token.ExpiresOn,
-                scopes = token.Scopes?.ToArray(),
+                ["signedIn"] = true,
+                ["authenticationMode"] = mode,
+                ["principalType"] = claims?.PrincipalType ?? "unknown",
+                ["tenantId"] = claims?.TenantId ?? token.TenantId,
+                ["appId"] = claims?.AppId,
+                ["objectId"] = claims?.ObjectId,
+                ["audience"] = claims?.Audience,
+                ["roles"] = CliJson.ToNode(claims?.Roles.ToArray() ?? []),
+                ["tokenType"] = token.TokenType,
+                ["tokenExpiresAt"] = token.ExpiresOn,
+                ["scopes"] = CliJson.ToNode(token.Scopes?.ToArray()),
             }, compact));
             return 0;
         }
@@ -213,7 +214,7 @@ internal static class StatusCommandFactory
 
     /// <summary>When a token expires, in UTC, as terminal output shows times.</summary>
     internal static Line Expires(DateTimeOffset expiresOn) =>
-        TerminalValues.Time(JsonSerializer.SerializeToElement(expiresOn));
+        TerminalValues.Time(CliJson.SerializeToElement(expiresOn));
 
     private static Line OrMissing(string? value) =>
         string.IsNullOrEmpty(value) ? TerminalValues.Missing : Line.Plain(value);
@@ -221,12 +222,17 @@ internal static class StatusCommandFactory
     /// <summary>
     /// Serializes a status payload as JSON. <paramref name="compact"/> selects single-line output.
     /// </summary>
-    private static string SerializeStatus(object payload, bool compact)
+    private static string SerializeStatus(JsonObject payload, bool compact) =>
+        payload.ToJsonString(compact ? CompactStatusJson : IndentedStatusJson);
+
+    private static readonly JsonSerializerOptions IndentedStatusJson = new()
     {
-        return JsonSerializer.Serialize(payload, new JsonSerializerOptions
-        {
-            WriteIndented = !compact,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        });
-    }
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
+
+    private static readonly JsonSerializerOptions CompactStatusJson = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
 }

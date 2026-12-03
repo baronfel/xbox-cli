@@ -51,8 +51,9 @@ internal static class UpgradeCommandFactory
                 };
                 var result = await new CliUpdateChecker(client).CheckAsync(
                     currentVersion?.Invoke() ?? CliUpdateChecker.CurrentVersion, cancellationToken);
-                var json = JsonSerializer.Serialize(result, new JsonSerializerOptions(JsonSerializerDefaults.Web)
+                var json = CliJson.Serialize(result, new JsonSerializerOptions(JsonSerializerDefaults.Web)
                 {
+                    TypeInfoResolver = CliJson.Resolver,
                     WriteIndented = !output.IsCompact,
                 });
                 if (output.IsTerminal)

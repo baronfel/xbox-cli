@@ -300,7 +300,7 @@ public sealed class EntityStatisticValue
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<EventType>))]
 public enum EventType
 {
     None,
@@ -308,7 +308,7 @@ public enum EventType
     PlayStream,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ExternalFriendSources>))]
 public enum ExternalFriendSources
 {
     None,
@@ -929,7 +929,7 @@ public sealed class LeaderboardEventEmissionConfig
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<LeaderboardSortDirection>))]
 public enum LeaderboardSortDirection
 {
     Descending,
@@ -1050,7 +1050,7 @@ public sealed class ListStatisticDefinitionsResponse
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ResetInterval>))]
 public enum ResetInterval
 {
     Manual,
@@ -1060,7 +1060,7 @@ public enum ResetInterval
     Month,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<StatisticAggregationMethod>))]
 public enum StatisticAggregationMethod
 {
     Last,

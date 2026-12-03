@@ -18,7 +18,7 @@ namespace XboxDevCLI.Commands;
 /// </summary>
 internal static class ConfigStatusCommandFactory
 {
-    internal static readonly JsonSerializerOptions OutputJson = new();
+    internal static readonly JsonSerializerOptions OutputJson = new() { TypeInfoResolver = CliJson.Resolver };
 
     public static Command Create()
     {
@@ -163,7 +163,7 @@ internal static class ConfigStatusCommandFactory
 
             if (output.IsTerminal)
             {
-                ResultWriter.Write(JsonSerializer.Serialize(status, OutputJson), output, stdout, stderr, envelope: false);
+                ResultWriter.Write(CliJson.Serialize(status, OutputJson), output, stdout, stderr, envelope: false);
             }
             else if (output.TableView is not null)
             {
@@ -178,7 +178,7 @@ internal static class ConfigStatusCommandFactory
             else
             {
                 stdout.WriteLine(PlayFabApiClient.FormatJson(
-                    JsonSerializer.Serialize(status, OutputJson),
+                    CliJson.Serialize(status, OutputJson),
                     output.IsCompact));
             }
 

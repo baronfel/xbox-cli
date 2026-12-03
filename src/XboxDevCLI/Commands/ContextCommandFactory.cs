@@ -5,6 +5,7 @@ using System.CommandLine;
 using System.CommandLine.Completions;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Identity.Client;
 using XboxDevCLI.CommandLine;
@@ -30,6 +31,7 @@ internal static class ContextCommandFactory
 {
     private static readonly JsonSerializerOptions IndentedJson = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
@@ -37,6 +39,7 @@ internal static class ContextCommandFactory
 
     private static readonly JsonSerializerOptions CompactJson = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
@@ -116,7 +119,7 @@ internal static class ContextCommandFactory
             var identity = await GetRequiredIdentityAsync(
                 authFactory(parseResult), cancellationToken);
             var names = await storeFactory().ListProfilesAsync(identity, cancellationToken);
-            Write(new { profiles = names.Select(name => new { name }) }, parseResult);
+            Write(new JsonObject { ["profiles"] = new JsonArray([.. names.Select(name => new JsonObject { ["name"] = name })]) }, parseResult);
             return 0;
         }));
 
@@ -175,7 +178,7 @@ internal static class ContextCommandFactory
                 return 1;
             }
 
-            Write(new { profiles = new[] { new { name = profile } } }, parseResult);
+            Write(new JsonObject { ["profiles"] = new JsonArray(new JsonObject { ["name"] = profile }) }, parseResult);
             return 0;
         }));
 
@@ -220,14 +223,14 @@ internal static class ContextCommandFactory
         list.SetAction(parseResult =>
         {
             var root = parseResult.RootCommandResult.Command;
-            var keys = GetKeys(parseResult).Select(key => new
+            var keys = GetKeys(parseResult).Select(key => new JsonObject
             {
-                Name = key.Key,
-                UsedBy = string.Join(
+                ["name"] = key.Key,
+                ["usedBy"] = string.Join(
                     ", ",
                     key.Select(use => GetGroup(root, use)).Distinct().Order(StringComparer.Ordinal)),
             });
-            Write(new { keys }, parseResult);
+            Write(new JsonObject { ["keys"] = new JsonArray([.. keys]) }, parseResult);
             return 0;
         });
 
@@ -629,17 +632,16 @@ internal static class ContextCommandFactory
         ParseResult parseResult,
         AccountOutput? account = null)
     {
-        var values = rows.ToList();
-        object payload = account is null
-            ? new { profile, values }
-            : new
-            {
-                account = account.Identity is { } identity
-                    ? new { identity.Username, identity.TenantId }
-                    : null,
-                profile,
-                values,
-            };
+        var payload = new JsonObject();
+        if (account is not null)
+        {
+            payload["account"] = account.Identity is { } identity
+                ? new JsonObject { ["username"] = identity.Username, ["tenantId"] = identity.TenantId }
+                : null;
+        }
+
+        payload["profile"] = profile;
+        payload["values"] = new JsonArray([.. rows.Select(row => new JsonObject { ["key"] = row.Key, ["value"] = row.Value })]);
         Write(payload, parseResult);
     }
 
@@ -647,18 +649,18 @@ internal static class ContextCommandFactory
     /// Writes <paramref name="payload"/> as the command's terminal view, as JSON, or as its declared
     /// table.
     /// </summary>
-    private static void Write(object payload, ParseResult parseResult)
+    private static void Write(JsonObject payload, ParseResult parseResult)
     {
         var output = OutputOptions.From(parseResult);
         if (output.IsTerminal)
         {
-            ResultWriter.Write(JsonSerializer.Serialize(payload, CompactJson), output, Console.Out, Console.Error, envelope: false);
+            ResultWriter.Write(payload.ToJsonString(CompactJson), output, Console.Out, Console.Error, envelope: false);
             return;
         }
 
         Console.WriteLine(output.TableView is { } view
-            ? TableFormatter.Format(JsonSerializer.SerializeToElement(payload, IndentedJson), view)
-            : JsonSerializer.Serialize(payload, output.IsCompact ? CompactJson : IndentedJson));
+            ? TableFormatter.Format(CliJson.SerializeToElement<JsonNode>(payload, IndentedJson), view)
+            : payload.ToJsonString(output.IsCompact ? CompactJson : IndentedJson));
     }
 
     /// <summary>Runs a context action, turning local failures into a message and exit code 1.</summary>

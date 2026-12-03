@@ -87,7 +87,7 @@ jobs:
     steps:
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.4xx'
+          dotnet-version: '11.0.1xx'
 
       - name: Download CLI and harness
         uses: actions/download-artifact@v4

@@ -257,7 +257,7 @@ internal static partial class XboxLiveWebServiceCommandFactory
             // Closed before its path is written: on Windows, whatever reads stdout can't open the file while it's open.
             file.Dispose();
             saved = true;
-            Write(result, JsonSerializer.Serialize(new WebServiceCertificateFile(
+            Write(result, CliJson.Serialize(new WebServiceCertificateFile(
                 issued.WebServiceId,
                 issued.Sandbox,
                 certificate.Thumbprint,

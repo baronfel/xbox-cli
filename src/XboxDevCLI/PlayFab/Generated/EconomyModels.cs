@@ -535,7 +535,7 @@ public sealed class CategoryRatingConfig
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ConcernCategory>))]
 public enum ConcernCategory
 {
     None,
@@ -590,7 +590,7 @@ public sealed class Content
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<CountryCode>))]
 public enum CountryCode
 {
     AF,
@@ -1119,7 +1119,7 @@ public sealed class DisplayPropertyIndexInfo
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<DisplayPropertyType>))]
 public enum DisplayPropertyType
 {
     None,
@@ -2102,7 +2102,7 @@ public sealed class GooglePlayProductPurchase
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<HelpfulnessVote>))]
 public enum HelpfulnessVote
 {
     None,
@@ -2298,7 +2298,7 @@ public sealed class ModerationState
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ModerationStatus>))]
 public enum ModerationStatus
 {
     Unknown,
@@ -2358,7 +2358,7 @@ public sealed class PublishDraftItemResponse
 {
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<PublishResult>))]
 public enum PublishResult
 {
     Unknown,

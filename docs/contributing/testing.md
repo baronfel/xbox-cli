@@ -114,7 +114,7 @@ To run them with your own account:
 
    ```bash
    dotnet build
-   export XBOXDEVCLI_E2E_CLI="$PWD/src/XboxDevCLI/bin/Debug/net10.0/xbox"
+   export XBOXDEVCLI_E2E_CLI="$PWD/src/XboxDevCLI/bin/Debug/net11.0/xbox"
    "$XBOXDEVCLI_E2E_CLI" auth login
    ```
 
@@ -122,7 +122,7 @@ To run them with your own account:
 
    ```powershell
    dotnet build
-   $env:XBOXDEVCLI_E2E_CLI = "$PWD/src/XboxDevCLI/bin/Debug/net10.0/xbox.exe"
+   $env:XBOXDEVCLI_E2E_CLI = "$PWD/src/XboxDevCLI/bin/Debug/net11.0/xbox.exe"
    & $env:XBOXDEVCLI_E2E_CLI auth login
    ```
 

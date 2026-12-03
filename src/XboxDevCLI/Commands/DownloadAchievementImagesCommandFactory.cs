@@ -41,11 +41,13 @@ internal static class DownloadAchievementImagesCommandFactory
         ]);
     private static readonly JsonSerializerOptions PrettyJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
     };
     private static readonly JsonSerializerOptions CompactJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
@@ -544,8 +546,8 @@ internal static class DownloadAchievementImagesCommandFactory
             ? CompactJsonOptions
             : PrettyJsonOptions;
         string json = all
-            ? JsonSerializer.Serialize(downloads, options)
-            : JsonSerializer.Serialize(downloads.Single(), options);
+            ? CliJson.Serialize(downloads, options)
+            : CliJson.Serialize(downloads.Single(), options);
         if (output.IsTerminal)
         {
             ResultWriter.Write(json, output, stdout, stderr, envelope: false);

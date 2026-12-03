@@ -156,7 +156,7 @@ internal static class ListConfigurationsCommandFactory
                 ErrorWriter.WriteWarning(note, stderr);
             }
 
-            string json = JsonSerializer.Serialize(sets, ConfigStatusCommandFactory.OutputJson);
+            string json = CliJson.Serialize(sets, ConfigStatusCommandFactory.OutputJson);
             if (output.IsTerminal)
             {
                 ResultWriter.Write(json, output, stdout, stderr, envelope: false);

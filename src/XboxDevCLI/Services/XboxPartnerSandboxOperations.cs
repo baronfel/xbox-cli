@@ -26,7 +26,7 @@ internal sealed partial class XboxPartnerClient
             baseUrl,
             "xboxpartner/v1/sandboxes",
             sellerId,
-            JsonSerializer.Serialize(request),
+            CliJson.Serialize(request),
             cancellationToken,
             onSending);
     }

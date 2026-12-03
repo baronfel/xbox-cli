@@ -196,7 +196,7 @@ internal static class PlayerDataCommandFactory
         CancellationToken cancellationToken)
     {
         var request = BuildGetRequest(playFabId, new List<string> { key }, null);
-        var body = JsonSerializer.Serialize(request, RequestOptions);
+        var body = CliJson.Serialize(request, RequestOptions);
 
         try
         {

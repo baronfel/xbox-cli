@@ -6,6 +6,7 @@ using System.CommandLine.Parsing;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using XboxDevCLI.CommandLine;
 using XboxDevCLI.Output;
 using XboxDevCLI.Services;
@@ -229,17 +230,15 @@ internal static class GetDocumentsCommandFactory
                             directory,
                         ],
                     ])
-                : JsonSerializer.Serialize(
-                    new
-                    {
-                        scope = XboxLiveConfigurationScopes.Name(scope),
-                        view = DisplayView(archive.View),
-                        version = archive.Version,
-                        etag = archive.ETag,
-                        etagFile = eTagPath,
-                        files = paths,
-                    },
-                    compact ? CompactJsonOptions : PrettyJsonOptions));
+                : new JsonObject
+                {
+                    ["scope"] = XboxLiveConfigurationScopes.Name(scope),
+                    ["view"] = DisplayView(archive.View),
+                    ["version"] = archive.Version,
+                    ["etag"] = archive.ETag,
+                    ["etagFile"] = eTagPath,
+                    ["files"] = CliJson.ToNode(paths),
+                }.ToJsonString(compact ? CompactJsonOptions : PrettyJsonOptions));
             return 0;
         }
         catch (XboxPartnerApiException ex)
@@ -277,11 +276,13 @@ internal static class GetDocumentsCommandFactory
 
     private static readonly JsonSerializerOptions PrettyJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = true,
     };
 
     private static readonly JsonSerializerOptions CompactJsonOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         WriteIndented = false,
     };
 

@@ -26,6 +26,7 @@ internal static class PlayFabCommandHelper
     /// </summary>
     internal static readonly JsonSerializerOptions RequestOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
@@ -135,7 +136,7 @@ internal static class PlayFabCommandHelper
         bool confirmedDestructive = false)
         where TRequest : class
     {
-        var jsonBody = JsonSerializer.Serialize(request, RequestOptions);
+        var jsonBody = CliJson.Serialize(request, RequestOptions);
         return await InvokeAsync(
             client, apiPath, jsonBody, output, stdout, stderr, cancellationToken, confirmedDestructive);
     }

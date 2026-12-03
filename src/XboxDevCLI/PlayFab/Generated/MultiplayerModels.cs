@@ -12,7 +12,7 @@ using System.Text.Json.Serialization;
 
 namespace XboxDevCLI.PlayFab.Generated.Multiplayer;
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AccessPolicy>))]
 public enum AccessPolicy
 {
     Public,
@@ -68,7 +68,7 @@ public sealed class AssetSummary
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AttributeMergeFunction>))]
 public enum AttributeMergeFunction
 {
     Min,
@@ -76,21 +76,21 @@ public enum AttributeMergeFunction
     Average,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AttributeNotSpecifiedBehavior>))]
 public enum AttributeNotSpecifiedBehavior
 {
     UseDefault,
     MatchAny,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AttributeSource>))]
 public enum AttributeSource
 {
     User,
     PlayerEntity,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AzureRegion>))]
 public enum AzureRegion
 {
     AustraliaEast,
@@ -122,7 +122,7 @@ public enum AzureRegion
     WestUs3,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AzureVmFamily>))]
 public enum AzureVmFamily
 {
     A,
@@ -157,7 +157,7 @@ public enum AzureVmFamily
     Dadsv7,
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<AzureVmSize>))]
 public enum AzureVmSize
 {
     Standard_A1,
@@ -521,7 +521,7 @@ public sealed class CancelAllServerBackfillTicketsForPlayerResult
 {
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<CancellationReason>))]
 public enum CancellationReason
 {
     Requested,
@@ -635,7 +635,7 @@ public sealed class ConnectedPlayer
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ContainerFlavor>))]
 public enum ContainerFlavor
 {
     ManagedWindowsServerCore,
@@ -2205,7 +2205,7 @@ public sealed class DifferenceRule
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<DirectPeerConnectivityOptions>))]
 public enum DirectPeerConnectivityOptions
 {
     None,
@@ -2303,7 +2303,7 @@ public sealed class EntityKey
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ExternalFriendSources>))]
 public enum ExternalFriendSources
 {
     None,
@@ -4903,7 +4903,7 @@ public sealed class Member
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<MembershipLock>))]
 public enum MembershipLock
 {
     Unlocked,
@@ -5012,7 +5012,7 @@ public sealed class MultiplayerServerSummary
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<OsPlatform>))]
 public enum OsPlatform
 {
     Windows,
@@ -5039,7 +5039,7 @@ public sealed class OverrideUnsignedInt
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<OwnerMigrationPolicy>))]
 public enum OwnerMigrationPolicy
 {
     None,
@@ -5102,7 +5102,7 @@ public sealed class PartyInvitationConfiguration
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<PartyInvitationRevocability>))]
 public enum PartyInvitationRevocability
 {
     Creator,
@@ -5177,7 +5177,7 @@ public sealed class Port
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ProtocolType>))]
 public enum ProtocolType
 {
     TCP,
@@ -5632,7 +5632,7 @@ public sealed class RolloverContainerRegistryCredentialsResponse
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<RoutingType>))]
 public enum RoutingType
 {
     Microsoft,
@@ -5789,7 +5789,7 @@ public sealed class ServerResourceConstraintParams
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<ServerType>))]
 public enum ServerType
 {
     Container,
@@ -6108,7 +6108,7 @@ public sealed class SubscribeToMatchResourceResult
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<SubscriptionType>))]
 public enum SubscriptionType
 {
     LobbyChange,
@@ -6211,7 +6211,7 @@ public sealed class TeamTicketSizeSimilarityRule
 
 }
 
-[JsonConverter(typeof(JsonStringEnumConverter))]
+[JsonConverter(typeof(JsonStringEnumConverter<TitleMultiplayerServerEnabledStatus>))]
 public enum TitleMultiplayerServerEnabledStatus
 {
     Initializing,

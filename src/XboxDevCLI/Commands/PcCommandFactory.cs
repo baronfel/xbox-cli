@@ -4,6 +4,7 @@
 using System.CommandLine;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.Configuration;
 using XboxDevCLI.CommandLine;
 using XboxDevCLI.Output;
@@ -269,7 +270,7 @@ internal static class PcCommandFactory
                 return 1;
             }
 
-            WriteResult(new { sandbox }, parseResult);
+            WriteResult(new JsonObject { ["sandbox"] = sandbox }, parseResult);
             return 0;
         }
         catch (Exception exception) when (IsLocalFailure(exception))
@@ -396,7 +397,7 @@ internal static class PcCommandFactory
             }
 
             WriteResult(
-                new { sandbox = actual, previousSandbox = previous },
+                new JsonObject { ["sandbox"] = actual, ["previousSandbox"] = previous },
                 parseResult,
                 () => [StatusRow.Outcome("Switched", actual, again ? "Again" : $"from {previous}")]);
             return 0;
@@ -447,7 +448,7 @@ internal static class PcCommandFactory
             }
 
             WriteResult(
-                new { sandbox },
+                new JsonObject { ["sandbox"] = sandbox },
                 parseResult,
                 () => [StatusRow.Outcome("Reopened", "Microsoft Store and XBOX app", $"in {sandbox}")]);
             return 0;
@@ -553,9 +554,9 @@ internal static class PcCommandFactory
     /// Writes <paramref name="result"/> as the declared table or as JSON, or, by default, as the
     /// command's terminal view, or as <paramref name="rows"/> under the steps a command wrote.
     /// </summary>
-    private static void WriteResult(object result, ParseResult parseResult, Func<IEnumerable<StatusRow>>? rows = null)
+    private static void WriteResult(JsonObject result, ParseResult parseResult, Func<IEnumerable<StatusRow>>? rows = null)
     {
-        var json = JsonSerializer.Serialize(result);
+        var json = result.ToJsonString();
         var output = OutputOptions.From(parseResult);
         if (output.TableView is { } view)
         {

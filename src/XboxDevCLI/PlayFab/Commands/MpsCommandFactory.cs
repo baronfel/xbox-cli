@@ -846,7 +846,7 @@ internal static class MpsCommandFactory
         {
             using var client = PlayFabCommandHelper.CreateClient(parseResult);
 
-            var uploadUrlRequest = JsonSerializer.Serialize(new Dictionary<string, string> { ["FileName"] = assetName });
+            var uploadUrlRequest = CliJson.Serialize(new Dictionary<string, string> { ["FileName"] = assetName });
             var uploadUrlResponse = await client.CallApiAsync(GetAssetUploadUrlPath, uploadUrlRequest, cancellationToken: cancellationToken);
 
             var assetUploadUrl = ExtractAssetUploadUrl(uploadUrlResponse);
@@ -859,7 +859,7 @@ internal static class MpsCommandFactory
             using var httpClient = new HttpClient();
             await UploadBlockBlobAsync(httpClient, assetUploadUrl, filePath, bufferSize, cancellationToken);
 
-            var result = JsonSerializer.Serialize(new Dictionary<string, object?>
+            var result = CliJson.Serialize(new Dictionary<string, object?>
             {
                 ["AssetName"] = assetName,
                 ["Status"] = "Uploaded",

@@ -18,7 +18,7 @@ namespace XboxDevCLI.Commands;
 /// </summary>
 internal static class ConfigDiffCommandFactory
 {
-    internal static readonly JsonSerializerOptions OutputJson = new();
+    internal static readonly JsonSerializerOptions OutputJson = new() { TypeInfoResolver = CliJson.Resolver };
 
     /// <summary>
     /// One row per change, or per document when its changes aren't described. The table renders
@@ -245,7 +245,7 @@ internal static class ConfigDiffCommandFactory
             }
             else
             {
-                ResultWriter.Write(JsonSerializer.Serialize(result.Diff, OutputJson), output, stdout, stderr, envelope: false);
+                ResultWriter.Write(CliJson.Serialize(result.Diff, OutputJson), output, stdout, stderr, envelope: false);
             }
 
             foreach (XboxLiveDocumentDiff document in result.Diff.Features.SelectMany(feature => feature.Documents))
@@ -263,7 +263,7 @@ internal static class ConfigDiffCommandFactory
         }
         else
         {
-            stdout.WriteLine(PlayFabApiClient.FormatJson(JsonSerializer.Serialize(result.Diff, OutputJson), output.IsCompact));
+            stdout.WriteLine(PlayFabApiClient.FormatJson(CliJson.Serialize(result.Diff, OutputJson), output.IsCompact));
         }
 
         return 0;
@@ -339,11 +339,11 @@ internal static class ConfigDiffCommandFactory
             notes.Add(FormattableString.Invariant($"{same} {(same == 1 ? "document is" : "documents are")} the same."));
         }
 
-        using JsonDocument projection = JsonDocument.Parse(JsonSerializer.Serialize(new DiffTable(rows), TableJson));
+        using JsonDocument projection = JsonDocument.Parse(CliJson.Serialize(new DiffTable(rows), TableJson));
         return (TableFormatter.Format(projection.RootElement, view), notes);
     }
 
-    private static readonly JsonSerializerOptions TableJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    private static readonly JsonSerializerOptions TableJson = new() { TypeInfoResolver = CliJson.Resolver, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     private static string DescribeSide(XboxLiveDiffSide side, string scope)
     {

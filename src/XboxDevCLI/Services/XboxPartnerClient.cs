@@ -63,6 +63,7 @@ internal sealed partial class XboxPartnerClient : IXboxPartnerClient
     internal const int ListPageSize = 100;
     private static readonly JsonSerializerOptions CreateGameSerializerOptions = new()
     {
+        TypeInfoResolver = CliJson.Resolver,
         Converters =
         {
             new JsonStringEnumConverter<XboxPartnerDeviceFamily>(
@@ -122,7 +123,7 @@ internal sealed partial class XboxPartnerClient : IXboxPartnerClient
             baseUrl,
             "xboxpartner/v1/games",
             sellerId,
-            JsonSerializer.Serialize(request with { Name = request.Name.Trim() }, CreateGameSerializerOptions),
+            CliJson.Serialize(request with { Name = request.Name.Trim() }, CreateGameSerializerOptions),
             cancellationToken,
             onSending);
 
@@ -161,7 +162,7 @@ internal sealed partial class XboxPartnerClient : IXboxPartnerClient
             onSending is null ? null : () => onSending(correlationId));
         try
         {
-            XboxPartnerCreationJob? job = JsonSerializer.Deserialize<TJob>(response.Body);
+            XboxPartnerCreationJob? job = CliJson.Deserialize<TJob>(response.Body);
             if (job is null || string.IsNullOrWhiteSpace(job.JobId))
             {
                 throw new InvalidDataException(
